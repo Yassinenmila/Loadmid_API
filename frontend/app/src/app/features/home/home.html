@@ -1,0 +1,83 @@
+<div class="home-container">
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <h2>SocialConnect</h2>
+    <div class="search-box">
+      <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" [(ngModel)]="searchQuery" placeholder="Rechercher sur SocialConnect..." />
+    </div>
+    <button class="btn-profile">
+      <span>👤</span> Profile
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-layout">
+     
+    <!-- Left Sidebar -->
+    <aside class="sidebar card">
+      <h3>Menu</h3>
+      <ul>
+        <li class="active">🏠 Home</li>
+        <li>👤 My Profile</li>
+        <li>📝 My Posts</li>
+        <li>⚙️ Settings</li>
+      </ul>
+    </aside>
+
+    <!-- Posts Feed -->
+    <section class="feed">
+
+      <div class="create-post card">
+        <h3>What's on your mind?</h3>
+        <textarea [(ngModel)]="newPostContent" placeholder="Share something with your network..."></textarea>
+        <div class="create-post-footer">
+          <button class="btn-primary" (click)="addPost()">Create Post</button>
+        </div>
+      </div>
+
+      @for (post of filteredPosts; track post.id) {
+        <article class="post-card card">
+          <div class="post-header">
+            <div class="avatar">{{ post.initials }}</div>
+            <div class="post-meta">
+              <h3>{{ post.author }}</h3>
+              <span>{{ post.time }}</span>
+            </div>
+          </div>
+          <p class="post-content">{{ post.content }}</p>
+          <div class="post-actions">
+            <button class="btn-action" [class.liked]="post.liked" (click)="toggleLike(post)">
+              👍 Like ({{ post.likes }})
+            </button>
+            <button class="btn-action">💬 Comment</button>
+          </div>
+        </article>
+      }
+
+    </section>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar card">
+      <h3>Trending</h3>
+      <div class="trending-item">
+        <div class="trending-tag">#Technology</div>
+        <div class="trending-count">12.4k publications</div>
+      </div>
+      <div class="trending-item">
+        <div class="trending-tag">#Programming</div>
+        <div class="trending-count">8.2k publications</div>
+      </div>
+      <div class="trending-item">
+        <div class="trending-tag">#Community</div>
+        <div class="trending-count">5.1k publications</div>
+      </div>
+    </aside>
+
+  </main>
+
+</div>
